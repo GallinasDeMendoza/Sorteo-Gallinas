@@ -51,3 +51,10 @@ Abrí:
 ## Premio principal
 - Traslado ida y vuelta desde Mendoza al Monumental para River vs Argentinos Juniors, domingo 16/08/2026.
 - No incluye entrada al partido.
+
+## Panel de administrador visual
+Abrí `https://TU-DOMINIO.onrender.com/admin` e ingresá con `ADMIN_KEY`.
+Incluye recaudación, números vendidos/reservados/disponibles, compradores, buscador y exportación CSV.
+
+## Comprobante por WhatsApp
+Al volver de Mercado Pago, el comprador ve sus números, el importe y la fecha del sorteo, con un botón que abre WhatsApp con el mensaje preparado.

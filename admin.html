@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel administrador · Gallinas de Mendoza</title><link rel="stylesheet" href="admin.css"></head>
+<body><header><span>PANEL PRIVADO</span><h1>Sorteo Gallinas de Mendoza</h1><p>Ventas, compradores y recaudación en tiempo real.</p></header>
+<main>
+<section id="login" class="card login"><h2>Ingresar</h2><label>Clave de administrador<input id="adminKey" type="password"></label><button id="enter">Entrar al panel</button><p id="loginMessage"></p></section>
+<div id="dashboard" hidden>
+<section class="stats"><article><b id="revenue">$0</b><span>Recaudado</span></article><article><b id="sold">0</b><span>Vendidos</span></article><article><b id="reserved">0</b><span>Reservados</span></article><article><b id="available">200</b><span>Disponibles</span></article></section>
+<section class="toolbar card"><input id="search" placeholder="Buscar por nombre, teléfono o número"><a id="exportCsv" class="secondary">Descargar Excel/CSV</a><button id="refresh" class="secondary">Actualizar</button></section>
+<section class="card"><h2>Compras</h2><div id="orders" class="orders"></div></section>
+<section class="card"><h2>Estado de los 200 números</h2><div class="legend"><span><i class="available"></i>Disponible</span><span><i class="reserved"></i>Reservado</span><span><i class="sold"></i>Vendido</span></div><div id="numbers" class="numbers"></div></section>
+</div></main><script src="admin.js"></script></body></html>

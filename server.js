@@ -207,6 +207,54 @@ app.post("/api/webhook", async (req, res) => {
   }
 });
 
+
+app.get("/api/order/:id", (req, res) => {
+  const order = db.prepare(`
+    SELECT id,buyer_name,buyer_phone,numbers_json,total,status,payment_id,created_at
+    FROM orders WHERE id=?
+  `).get(req.params.id);
+  if (!order) return res.status(404).json({ error: "Compra no encontrada." });
+  res.json({
+    id: order.id,
+    buyerName: order.buyer_name,
+    buyerPhone: order.buyer_phone,
+    numbers: JSON.parse(order.numbers_json),
+    total: order.total,
+    status: order.status,
+    paymentId: order.payment_id,
+    createdAt: order.created_at
+  });
+});
+
+app.get("/admin", (req, res) => {
+  res.sendFile(path.join(__dirname, "admin.html"));
+});
+
+app.get("/api/admin/export.csv", (req, res) => {
+  if (req.query.key !== ADMIN_KEY) return res.status(401).send("Clave incorrecta");
+  cleanupExpired();
+  const rows = db.prepare(`
+    SELECT buyer_name,buyer_phone,numbers_json,total,status,payment_id,created_at
+    FROM orders ORDER BY created_at DESC
+  `).all();
+  const esc = value => `"${String(value ?? "").replace(/"/g, '""')}"`;
+  const csv = [
+    ["Nombre","WhatsApp","Números","Importe","Estado","Pago ID","Fecha"].map(esc).join(","),
+    ...rows.map(r => [
+      r.buyer_name,
+      r.buyer_phone,
+      JSON.parse(r.numbers_json).map(pad).join(" "),
+      r.total,
+      r.status,
+      r.payment_id || "",
+      new Date(r.created_at).toISOString()
+    ].map(esc).join(","))
+  ].join("\n");
+  res.setHeader("Content-Type", "text/csv; charset=utf-8");
+  res.setHeader("Content-Disposition", "attachment; filename=ventas-sorteo-gallinas.csv");
+  res.send("\uFEFF" + csv);
+});
+
 app.get("/api/admin", (req, res) => {
   if (req.query.key !== ADMIN_KEY) return res.status(401).json({ error: "Clave incorrecta" });
   cleanupExpired();

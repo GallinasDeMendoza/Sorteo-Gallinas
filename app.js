@@ -13,24 +13,46 @@ const price = q => {
   return total;
 };
 
-function showPaymentBanner() {
+async function showPaymentBanner() {
   const params = new URLSearchParams(location.search);
   const state = params.get("payment");
+  const orderId = params.get("order");
   if (!state) return;
 
   const banner = document.querySelector("#paymentBanner");
-  const phone = "5492615696801";
   const messages = {
-    success: "✅ ¡Pago recibido! Mercado Pago está confirmando la operación. Cuando se apruebe, tus números quedarán vendidos.",
+    success: "✅ ¡Pago recibido! Mercado Pago está confirmando la operación.",
     pending: "⏳ Tu pago quedó pendiente. Los números se confirmarán cuando Mercado Pago apruebe la operación.",
     failure: "❌ El pago no pudo completarse. Los números volverán a quedar disponibles cuando venza la reserva."
   };
   banner.hidden = false;
   banner.className = `payment-banner ${state}`;
   banner.innerHTML = `<div>${messages[state] || "Estado de pago actualizado."}</div>`;
-  if (state === "success" || state === "pending") {
-    const text = encodeURIComponent("Hola Seba, acabo de participar del Sorteo Gallinas de Mendoza. Quiero confirmar mis números.");
-    banner.innerHTML += `<a href="https://wa.me/${phone}?text=${text}" target="_blank" rel="noopener">Enviar comprobante por WhatsApp</a>`;
+
+  if (!orderId || (state !== "success" && state !== "pending")) return;
+  try {
+    const response = await fetch(`/api/order/${encodeURIComponent(orderId)}`);
+    if (!response.ok) throw new Error("No se pudo cargar el comprobante.");
+    const order = await response.json();
+    const nums = order.numbers.map(fmt).join(", ");
+
+    document.querySelector("#receiptDetails").innerHTML =
+      `<b>Número(s):</b> ${nums}<br>` +
+      `<b>Importe:</b> ${money(order.total)}<br>` +
+      `<b>Sorteo:</b> 10/08/2026 · Quiniela Nocturna de Mendoza`;
+
+    const message = encodeURIComponent(
+      `COMPROBANTE - SORTEO GALLINAS DE MENDOZA\n\n` +
+      `Número(s): ${nums}\n` +
+      `Importe abonado: ${money(order.total)}\n` +
+      `Fecha del sorteo: 10/08/2026\n` +
+      `Modalidad: Quiniela Nocturna de Mendoza\n\n` +
+      `Conservá este mensaje como comprobante de participación.`
+    );
+    document.querySelector("#receiptWhatsapp").href = `https://wa.me/?text=${message}`;
+    document.querySelector("#receiptCard").hidden = false;
+  } catch (error) {
+    console.error(error);
   }
 }
 

@@ -75,3 +75,8 @@ label{display:block;font-weight:700;margin:15px 0}input{width:100%;padding:13px;
 }
 
 .terms{display:flex;gap:9px;align-items:flex-start;font-size:13px;font-weight:600}.terms input{width:auto;margin:2px 0 0}
+
+.receipt-card{background:white;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 8px 30px #00000012}
+.receipt-card h2{margin:0 0 10px;color:#9b0018}
+.receipt-card p{line-height:1.7;margin:0 0 14px}
+.receipt-whatsapp{display:inline-block;background:#1f9d55;color:white;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:12px}
