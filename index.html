@@ -29,11 +29,11 @@
       </div>
       <div class="hoodie-gallery">
         <figure>
-          <img src="assets/buzo-frente.jpg" alt="Buzo Gallinas de Mendoza, vista frontal">
+          <img src="buzo-frente.jpg" alt="Buzo Gallinas de Mendoza, vista frontal">
           <figcaption>Buzo oficial · Frente</figcaption>
         </figure>
         <figure>
-          <img src="assets/buzo-espalda.jpg" alt="Buzo Gallinas de Mendoza, vista trasera">
+          <img src="buzo-espalda.jpg" alt="Buzo Gallinas de Mendoza, vista trasera">
           <figcaption>Buzo oficial · Espalda</figcaption>
         </figure>
       </div>
@@ -109,7 +109,11 @@
       <p id="summary"></p>
       <label>Nombre y apellido<input id="name" required autocomplete="name"></label>
       <label>WhatsApp<input id="phone" required inputmode="tel" placeholder="2615696801"></label>
-      <button id="pay" type="submit">Pagar con Mercado Pago</button>
+      <label class="terms">
+          <input id="acceptTerms" type="checkbox" required>
+          He leído y acepto las bases y condiciones del sorteo.
+        </label>
+        <button id="pay" type="submit">Pagar con Mercado Pago</button>
       <p id="message"></p>
     </form>
   </dialog>

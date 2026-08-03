@@ -73,3 +73,5 @@ label{display:block;font-weight:700;margin:15px 0}input{width:100%;padding:13px;
   .hoodie-gallery img{height:180px}
   .final-prices-bar strong{font-size:15px}
 }
+
+.terms{display:flex;gap:9px;align-items:flex-start;font-size:13px;font-weight:600}.terms input{width:auto;margin:2px 0 0}

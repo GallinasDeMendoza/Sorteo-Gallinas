@@ -6,14 +6,15 @@ const crypto = require("crypto");
 const path = require("path");
 
 const app = express();
-const db = new Database("sorteo.db");
+const DB_PATH = process.env.DB_PATH || "sorteo.db";
+const db = new Database(DB_PATH);
 const PORT = Number(process.env.PORT || 3000);
 const BASE_URL = process.env.BASE_URL || `http://localhost:${PORT}`;
 const MP_ACCESS_TOKEN = process.env.MP_ACCESS_TOKEN || "";
 const ADMIN_KEY = process.env.ADMIN_KEY || "cambiar";
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(__dirname));
 
 db.exec(`
 CREATE TABLE IF NOT EXISTS numbers (
