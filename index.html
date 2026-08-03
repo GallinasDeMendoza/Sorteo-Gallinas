@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sorteo Gallinas de Mendoza</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="badge">SORTEO EXPRÉS</div>
+    <h1>Gallinas de Mendoza</h1>
+    <p class="lead">Elegí tus números y pagá de forma segura con Mercado Pago.</p>
+    <div class="promo-ticker" id="promoTicker">
+    <span>🔥 ¡Solo 200 números!</span>
+  </div>
+</header>
+
+  <main>
+    <section class="hero-final">
+      <div class="hero-copy">
+        <span class="hero-kicker">SORTEO EXPRÉS · SOLO 200 NÚMEROS</span>
+        <h2>Ganate un traslado al Monumental</h2>
+        <p>River Plate vs Argentinos Juniors · Domingo 16/08/2026</p>
+        <div class="hero-note">
+          <b>Incluye traslado ida y vuelta desde Mendoza.</b>
+          <span>No incluye entrada al partido.</span>
+        </div>
+      </div>
+      <div class="hoodie-gallery">
+        <figure>
+          <img src="assets/buzo-frente.jpg" alt="Buzo Gallinas de Mendoza, vista frontal">
+          <figcaption>Buzo oficial · Frente</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/buzo-espalda.jpg" alt="Buzo Gallinas de Mendoza, vista trasera">
+          <figcaption>Buzo oficial · Espalda</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="prizes final-prizes">
+      <article><span>🥇</span><div><b>1.er premio</b><p>Traslado ida y vuelta al Monumental para River vs Argentinos, domingo 16/08/2026. No incluye entrada.</p></div></article>
+      <article><span>🥈</span><div><b>2.º premio</b><p>Buzo oficial Gallinas de Mendoza.</p></div></article>
+      <article><span>🥉</span><div><b>3.er premio</b><p>Buzo oficial Gallinas de Mendoza.</p></div></article>
+    </section>
+
+    <section class="prices final-prices-bar">
+      <strong>1 número: $4.000</strong>
+      <strong>2 números: $6.000</strong>
+      <strong>4 números: $10.000</strong>
+    </section>
+
+    <section class="draw-info">
+      <div class="draw-date">
+        <span>📅 FECHA DEL SORTEO</span>
+        <strong>Lunes 10 de agosto de 2026</strong>
+        <p>Con el extracto oficial de la Quiniela Nocturna de Mendoza.</p>
+      </div>
+      <div class="draw-rules">
+        <h2>¿Cómo se determinan los ganadores?</h2>
+        <p><b>1.er premio:</b> primer puesto del extracto nocturno.</p>
+        <p><b>2.º premio:</b> segundo puesto del extracto nocturno.</p>
+        <p><b>3.er premio:</b> tercer puesto del extracto nocturno.</p>
+        <p>Se toman las últimas tres cifras y se aplica una reducción al rango 000–199. Ejemplo: si sale <b>0847</b>, gana el número <b>047</b> porque 847 − 800 = 47.</p>
+        <p>Si un número ganador se repite, se toma el puesto siguiente del extracto hasta obtener un ganador distinto. Ante cualquier diferencia, prevalece el extracto oficial publicado por el Instituto Provincial de Juegos y Casinos de Mendoza.</p>
+      </div>
+    </section>
+
+    <section id="paymentBanner" class="payment-banner" hidden></section>
+
+    <section class="stats">
+      <article><b id="availableCount">200</b><span>Disponibles</span></article>
+      <article><b id="soldCount">0</b><span>Vendidos</span></article>
+      <article><b id="soldPercent">0%</b><span>Completado</span></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Elegí tus números</h2>
+          <p><i class="dot available"></i> Disponible <i class="dot reserved"></i> Reservado <i class="dot sold"></i> Vendido</p>
+        </div>
+        <div id="progress">Cargando...</div>
+      </div>
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <section class="recent">
+      <div class="recent-head">
+        <div>
+          <h2>Últimas compras</h2>
+          <p>Los números aparecen aquí cuando Mercado Pago confirma el pago.</p>
+        </div>
+      </div>
+      <div id="recentSales" class="recent-list"><span>Todavía no hay ventas confirmadas.</span></div>
+    </section>
+
+    <aside class="checkout">
+      <div><b id="selection">Ningún número elegido</b><small id="total">Total: $0</small></div>
+      <button id="openForm" disabled>Continuar</button>
+    </aside>
+  </main>
+
+  <dialog id="modal">
+    <form id="buyForm">
+      <button type="button" class="close" id="close">×</button>
+      <h2>Confirmá tu participación</h2>
+      <p id="summary"></p>
+      <label>Nombre y apellido<input id="name" required autocomplete="name"></label>
+      <label>WhatsApp<input id="phone" required inputmode="tel" placeholder="2615696801"></label>
+      <button id="pay" type="submit">Pagar con Mercado Pago</button>
+      <p id="message"></p>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
