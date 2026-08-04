@@ -122,9 +122,10 @@ document.querySelector("#buyForm").onsubmit=async e=>{
   pay.disabled=true; msg.textContent="Reservando tus números por 5 minutos...";
   try{
     const r=await fetch("/api/reserve",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-      name:document.querySelector("#name").value,
-      phone:document.querySelector("#phone").value,
-      numbers:[...selected]
+      name:document.querySelector("#name").value.trim(),
+phone:document.querySelector("#phone").value.trim(),
+email:document.querySelector("#email").value.trim(),
+numbers:[...selected]
     })});
     const data=await r.json();
     if(!r.ok) throw new Error(data.error);
