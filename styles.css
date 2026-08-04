@@ -17,3 +17,129 @@ main{width:min(720px,96%);margin:12px auto 0}.prize-stack{display:grid;grid-temp
 footer{width:min(720px,96%);margin:14px auto 0;padding:15px 0 105px;text-align:center;color:#aaa}footer img{width:70px;display:block;margin:auto;filter:drop-shadow(0 0 8px #e31b2b)}footer b,footer span{display:block}footer b{color:#ff3547;margin-top:5px}
 dialog{border:1px solid #555;border-radius:16px;width:min(460px,92%);background:#111;color:#fff;padding:0}dialog::backdrop{background:#000c}form{padding:24px;position:relative}.close{position:absolute;right:10px;top:7px;background:none;border:0;color:#fff;font-size:29px}label{display:block;margin:12px 0;font-weight:800}input{width:100%;padding:12px;background:#222;border:1px solid #555;color:#fff;border-radius:8px;margin-top:5px;font-size:16px}.terms{display:flex;gap:8px;align-items:flex-start;font-size:12px}.terms input{width:auto;margin-top:3px}#pay{width:100%}.error{color:#ff7e89}
 @media(min-width:760px){.hero-top{justify-content:center}.logo{width:150px;height:150px}.hero h1{font-size:78px}.hero h2{font-size:45px}.prize-stack{grid-template-columns:repeat(4,1fr)}.prize.main,.prize.shirt{grid-column:auto}.prize img,.pair img{height:250px}.pair{grid-template-columns:1fr}.grid{grid-template-columns:repeat(10,1fr)}}
+
+
+/* ===== PREMIUM V2 ===== */
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 18% 10%,rgba(255,36,62,.30),transparent 28%),
+    radial-gradient(circle at 88% 0,rgba(255,0,35,.17),transparent 32%),
+    linear-gradient(145deg,#020202,#280007 48%,#050505);
+}
+.hero::before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(135deg,transparent 0 34px,rgba(255,255,255,.025) 35px 36px),
+    linear-gradient(90deg,transparent,rgba(255,255,255,.045),transparent);
+  pointer-events:none;
+}
+.hero-top,.hero-info{position:relative;z-index:1}
+.logo{
+  width:110px;height:110px;
+  transform:perspective(700px) rotateY(-10deg) rotateX(3deg);
+  filter:
+    drop-shadow(0 0 5px #fff)
+    drop-shadow(0 0 15px #f01c35)
+    drop-shadow(0 15px 18px #000);
+  animation:premiumFloat 3.8s ease-in-out infinite;
+}
+@keyframes premiumFloat{
+  0%,100%{transform:perspective(700px) rotateY(-10deg) rotateX(3deg) translateY(0)}
+  50%{transform:perspective(700px) rotateY(-6deg) rotateX(1deg) translateY(-5px)}
+}
+.tag{
+  box-shadow:0 0 18px rgba(255,35,56,.45),inset 0 1px rgba(255,255,255,.28);
+  text-shadow:0 2px 4px #6d000d;
+}
+.premium-seal{
+  margin-top:7px;
+  display:inline-flex;
+  align-items:center;
+  padding:5px 9px;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;
+  color:#fff;
+  background:rgba(255,255,255,.07);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.3px;
+}
+.prize{
+  box-shadow:inset 0 1px rgba(255,255,255,.07),0 10px 28px rgba(0,0,0,.48);
+}
+.prize.main{
+  background:
+    radial-gradient(circle at 50% 25%,rgba(229,27,43,.22),transparent 38%),
+    linear-gradient(150deg,#1a1a1a,#080808);
+}
+.bus-frame{
+  position:relative;
+  width:100%;
+  max-width:510px;
+  margin:12px auto 10px;
+  border-radius:14px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.22);
+  background:#050505;
+  box-shadow:0 16px 30px rgba(0,0,0,.62),0 0 24px rgba(227,27,43,.20);
+}
+.bus-frame img{
+  display:block;
+  width:100%;
+  height:245px;
+  object-fit:cover;
+  object-position:center;
+  transform:scale(1.035);
+}
+.bus-frame::after{
+  content:"GALLINAS DE MENDOZA";
+  position:absolute;left:12px;bottom:10px;
+  padding:5px 9px;
+  border-radius:6px;
+  background:rgba(0,0,0,.72);
+  border-left:4px solid #e31b2b;
+  font-size:11px;
+  font-weight:950;
+  letter-spacing:.8px;
+}
+.bus-shine{
+  position:absolute;inset:-40% auto -40% -40%;
+  width:32%;
+  transform:skewX(-18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+  animation:busShine 4.2s infinite;
+}
+@keyframes busShine{
+  0%,55%{left:-45%}
+  85%,100%{left:125%}
+}
+.prices .best{
+  box-shadow:0 0 20px rgba(227,27,43,.18),inset 0 1px rgba(255,255,255,.10);
+}
+.num{
+  transition:transform .12s ease,filter .12s ease,box-shadow .12s ease;
+}
+.num:active{transform:scale(.93)}
+.num.selected{
+  transform:scale(1.06);
+  box-shadow:0 0 0 2px #fff,0 0 18px rgba(255,255,255,.45);
+}
+.checkout{
+  backdrop-filter:blur(12px);
+  background:rgba(14,14,14,.94);
+  border-color:rgba(255,255,255,.38);
+}
+.checkout button:not(:disabled){
+  animation:buyGlow 2.1s ease-in-out infinite;
+}
+@keyframes buyGlow{
+  0%,100%{box-shadow:0 0 0 rgba(239,43,56,0)}
+  50%{box-shadow:0 0 22px rgba(239,43,56,.55)}
+}
+@media(min-width:760px){
+  .logo{width:175px;height:175px}
+  .bus-frame img{height:310px}
+}
