@@ -123,9 +123,9 @@ document.querySelector("#buyForm").onsubmit=async e=>{
   try{
     const r=await fetch("/api/reserve",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
       name:document.querySelector("#name").value.trim(),
-phone:document.querySelector("#phone").value.trim(),
-email:document.querySelector("#email").value.trim(),
-numbers:[...selected]
+      phone:document.querySelector("#phone").value.trim(),
+      email:document.querySelector("#email").value.trim(),
+      numbers:[...selected]
     })});
     const data=await r.json();
     if(!r.ok) throw new Error(data.error);
