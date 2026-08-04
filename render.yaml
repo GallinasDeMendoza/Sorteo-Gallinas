@@ -2,21 +2,21 @@ services:
   - type: web
     name: sorteo-gallinas
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm install
     startCommand: node server.js
     envVars:
       - key: NODE_VERSION
         value: 20
-      - key: DB_PATH
-        value: /var/data/sorteo.db
       - key: BASE_URL
         sync: false
       - key: MP_ACCESS_TOKEN
         sync: false
       - key: ADMIN_KEY
-        generateValue: true
-    disk:
-      name: sorteo-data
-      mountPath: /var/data
-      sizeGB: 1
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: RAFFLE_START_DATE
+        value: 2026-08-03T00:00:00-03:00

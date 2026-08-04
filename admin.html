@@ -7,6 +7,24 @@
 <div id="dashboard" hidden>
 <section class="stats"><article><b id="revenue">$0</b><span>Recaudado</span></article><article><b id="sold">0</b><span>Vendidos</span></article><article><b id="reserved">0</b><span>Reservados</span></article><article><b id="available">200</b><span>Disponibles</span></article></section>
 <section class="toolbar card"><input id="search" placeholder="Buscar por nombre, teléfono o número"><a id="exportCsv" class="secondary">Descargar Excel/CSV</a><button id="refresh" class="secondary">Actualizar</button></section>
+
+<section class="card special-assignment">
+  <h2>Asignar números ya pagados</h2>
+  <p>Uso excepcional para un pago de Mercado Pago ya recibido, como el caso de Haymir.</p>
+  <form id="assignPaidForm">
+    <div class="form-grid">
+      <label>Nombre<input id="paidName" required></label>
+      <label>WhatsApp<input id="paidPhone"></label>
+      <label>Email<input id="paidEmail" type="email" required></label>
+      <label>ID de pago Mercado Pago<input id="paidPaymentId" required></label>
+      <label>Importe<input id="paidTotal" type="number" value="10000" required></label>
+      <label>Números separados por coma<input id="paidNumbers" placeholder="031, 066, 117, 176" required></label>
+    </div>
+    <button type="submit">Marcar como vendidos</button>
+    <p id="assignPaidMessage"></p>
+  </form>
+</section>
+
 <section class="card"><h2>Compras</h2><div id="orders" class="orders"></div></section>
 <section class="card"><h2>Estado de los 200 números</h2><div class="legend"><span><i class="available"></i>Disponible</span><span><i class="reserved"></i>Reservado</span><span><i class="sold"></i>Vendido</span></div><div id="numbers" class="numbers"></div></section>
 </div></main><script src="admin.js"></script></body></html>

@@ -58,3 +58,14 @@ Incluye recaudación, números vendidos/reservados/disponibles, compradores, bus
 
 ## Comprobante por WhatsApp
 Al volver de Mercado Pago, el comprador ve sus números, el importe y la fecha del sorteo, con un botón que abre WhatsApp con el mensaje preparado.
+
+## Verificación de persistencia
+Esta versión no usa SQLite ni `sorteo.db`. Todas las ventas, reservas y números viven en Supabase.
+Para comprobarlo antes de reabrir ventas:
+1. Realizar una compra de prueba con otra cuenta.
+2. Confirmar que el número quede vendido.
+3. Hacer un redeploy manual en Render.
+4. Confirmar que el número siga vendido y la compra continúe en `/admin`.
+
+## Asignación excepcional de pago ya realizado
+El panel `/admin` incluye “Asignar números ya pagados”, pensado únicamente para reasignar números de una operación de Mercado Pago ya cobrada.

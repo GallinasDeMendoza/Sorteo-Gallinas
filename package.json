@@ -1,13 +1,13 @@
 {
-  "name": "sorteo-gallinas-200",
-  "version": "1.0.0",
+  "name": "sorteo-gallinas-persistente",
+  "version": "2.0.0",
   "private": true,
-  "description": "Sorteo exprés Gallinas de Mendoza: 200 números y Checkout Pro",
+  "description": "Sorteo Gallinas de Mendoza con Mercado Pago y Supabase permanente",
   "main": "server.js",
   "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=20" },
+  "engines": { "node": "20.x" },
   "dependencies": {
-    "better-sqlite3": "^11.8.1",
+    "@supabase/supabase-js": "^2.53.0",
     "dotenv": "^16.4.7",
     "express": "^4.21.2"
   }
